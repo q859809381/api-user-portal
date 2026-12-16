@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数智招商 - 招商智能搜索引擎</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fff; --bg:#f4f6fb; --bg2:#f7f9fc; --bg3:#eff4ff;
+  --ink:#0f1b2d; --ink2:#3a4a63; --muted:#64748b; --faint:#94a3b8;
+  --line:#e6eaf3; --line2:#eef1f8;
+  --brand:#2563eb; --brand-d:#1e40af; --accent:#0d9488;
+  --brand-grad:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);
+  --glow:rgba(37,99,235,.14);
+  --shadow-sm:0 1px 2px rgba(15,27,45,.04),0 6px 16px rgba(15,27,45,.05);
+  --shadow-md:0 8px 28px rgba(15,27,45,.08),0 20px 48px rgba(15,27,45,.07);
+  --fd:'Sora','Noto Sans SC',sans-serif;
+  --fb:'IBM Plex Sans','Noto Sans SC',sans-serif;
+  --fm:'JetBrains Mono','IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:var(--fb);color:var(--ink);min-width:1180px;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+button,input{font-family:inherit;border:none;background:none;color:inherit;outline:none;}
+button{cursor:pointer;}
+
+/* ===== 顶部模块导航 ===== */
+.topbar{position:sticky;top:0;z-index:200;height:66px;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);}
+.topbar-in{max-width:1760px;height:100%;margin:0 auto;padding:0 32px;display:flex;align-items:center;}
+.m-log{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.m-log svg{width:26px;height:26px;}
+.m-log span{font-family:var(--fd);font-size:17px;font-weight:800;letter-spacing:.2px;white-space:nowrap;}
+.m-nav{display:flex;align-items:center;gap:20px;margin-left:34px;height:100%;overflow:hidden;}
+.m-nav a{position:relative;height:100%;display:flex;align-items:center;font-size:13px;font-weight:500;color:var(--ink2);white-space:nowrap;transition:color .2s;}
+.m-nav a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--brand);transform:scaleX(0);transition:transform .22s;}
+.m-nav a:hover,.m-nav a.active{color:var(--brand);}
+.m-nav a:hover::after,.m-nav a.active::after{transform:scaleX(1);}
+.m-right{margin-left:auto;display:flex;align-items:center;gap:14px;flex-shrink:0;}
+.m-right .m-task{width:22px;height:22px;color:var(--muted);}
+.m-user{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink2);}
+.m-avatar{width:30px;height:30px;border-radius:50%;background:var(--brand-grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;box-shadow:0 4px 12px var(--glow);}
+
+/* ===== Banner（紧贴导航） ===== */
+.banner{position:relative;height:300px;background:linear-gradient(112deg,#f9fbff 0%,#edf4ff 48%,#e2edff 100%);overflow:hidden;border-bottom:1px solid var(--line);}
+.banner::before{content:'';position:absolute;left:-10%;right:-10%;top:-70px;height:420px;background-image:linear-gradient(rgba(37,99,235,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.09) 1px,transparent 1px);background-size:56px 56px;transform:perspective(720px) rotateX(61deg);transform-origin:center top;opacity:.7;}
+.banner::after{content:'';position:absolute;right:4%;top:-140px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.14),transparent 68%);}
+.banner-deco{position:absolute;right:5%;top:12px;width:520px;height:300px;opacity:.92;pointer-events:none;}
+.banner-in{position:relative;z-index:2;max-width:1760px;height:100%;margin:0 auto;padding:0 32px;display:flex;flex-direction:column;justify-content:center;}
+.banner h1{font-family:var(--fd);font-size:42px;font-weight:800;letter-spacing:-1px;color:#111c2e;line-height:1.15;}
+.banner-sub{display:flex;align-items:center;gap:14px;margin-top:16px;font-size:14px;color:var(--muted);}
+.banner-sub .search-tab{font-size:14px;color:var(--muted);cursor:pointer;transition:color .18s;}
+.banner-sub .search-tab:hover{color:var(--brand);text-decoration:underline;}
+.banner-sub i{width:1px;height:13px;background:#cbd5e1;}
+.search-box{display:flex;width:620px;height:52px;margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-sm);overflow:hidden;}
+.search-box input{flex:1;padding:0 20px;font-size:14px;color:var(--ink);}
+.search-box input::placeholder{color:var(--faint);}
+.search-box button{width:118px;background:var(--brand-grad);color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;transition:filter .2s;}
+.search-box button:hover{filter:brightness(1.06);}
+.search-box button svg{width:16px;height:16px;}
+.setting{position:absolute;right:32px;bottom:14px;z-index:3;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);}
+.setting svg{width:14px;height:14px;}
+
+/* ===== 主体 ===== */
+.wrap{max-width:1760px;margin:0 auto;padding:26px 32px 56px;}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:26px;}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 18px;box-shadow:var(--shadow-sm);}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.ph h2{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;color:var(--ink);}
+.ph h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--brand);}
+.more{font-size:12px;font-weight:500;color:var(--brand);cursor:pointer;}
+.more:hover{text-decoration:underline;}
+
+/* 企业榜单 */
+.list4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.rank-card{display:flex;align-items:center;gap:9px;min-height:94px;padding:10px 12px;background:var(--bg3);border:1px solid #dfe9ff;border-radius:9px;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;transition:.2s;}
+.rank-card:hover{border-color:var(--brand);background:#e8f0ff;transform:translateY(-1px);}
+.rank-card svg{width:19px;height:19px;flex-shrink:0;color:var(--brand);}
+
+/* 产业招商 */
+.tags{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.tag{min-height:42px;display:flex;align-items:center;justify-content:center;padding:8px 6px;background:var(--bg3);border:1px solid #dfe9ff;border-radius:8px;font-size:12px;font-weight:500;color:var(--ink2);cursor:pointer;text-align:center;transition:.2s;}
+.tag:hover{border-color:var(--brand);color:var(--brand);background:#e8f0ff;}
+
+/* 供应商 / 投资机构 */
+.suppliers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.sup-card{display:flex;align-items:center;gap:10px;min-width:0;min-height:82px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:9px;cursor:pointer;transition:.2s;}
+.sup-card:hover{border-color:#bfd3ff;box-shadow:var(--shadow-sm);}
+.sup-logo{width:38px;height:38px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;overflow:hidden;text-align:center;line-height:1.1;}
+.logo-mi{background:#ff6900;color:#fff;font-size:15px;}
+.logo-intsig{background:#f1f5fb;color:#2563eb;font-size:9px;}
+.logo-dc{background:#fff;color:#d6242a;font-size:9px;}
+.logo-uc{background:#f1f5fb;color:#2563eb;font-size:8px;}
+.logo-gz{background:#4c2a9e;color:#fff;font-size:8px;}
+.sup-info{min-width:0;}
+.sup-name{font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sup-num{display:flex;gap:18px;margin-top:7px;font-size:11px;color:var(--faint);}
+.sup-num b{display:block;margin-top:2px;font-family:var(--fm);font-size:15px;font-weight:700;color:var(--brand);}
+.invest-card{display:flex;align-items:center;gap:12px;min-height:82px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:9px;}
+.invest-card .sup-logo{width:44px;height:44px;}
+.invest-card .sup-num{margin-top:6px;}
+
+/* 资讯速览 */
+.news-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+.news-box{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow-sm);}
+.news-title{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:linear-gradient(90deg,#eef4ff,#f7faff);border-bottom:1px solid #e3ebfb;font-size:13px;font-weight:600;color:var(--ink2);}
+.news-title .more{font-size:12px;}
+.news-list{list-style:none;padding:4px 0 8px;}
+.news-list li{display:flex;align-items:center;gap:12px;min-height:39px;padding:0 16px;border-bottom:1px dashed #e8edf7;font-size:12.5px;color:var(--ink2);}
+.news-list li:last-child{border-bottom:none;}
+.news-list li:hover{background:#f8faff;}
+.rk{width:19px;height:19px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:10px;font-weight:700;color:#fff;background:#cbd5e1;}
+.rk.g{background:#f0a21a;} .rk.s{background:#94a3b8;} .rk.b{background:#c37b45;}
+.news-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.news-date{font-family:var(--fm);font-size:11px;color:var(--faint);flex-shrink:0;}
+</style>
+</head>
+<body>
+
+<!-- ===== 模块导航 ===== -->
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="m-log">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M16 2l12 7v14l-12 7L4 23V9z" fill="url(#lg)"/><path d="M10 15.5l4.5-4.5 3.5 3.5L24 8.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="15.5" r="2" fill="#fff"/><circle cx="18" cy="14.5" r="2" fill="#fff"/><defs><linearGradient id="lg" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs></svg>
+      <span>数智招商平台</span>
+    </div>
+    <nav class="m-nav">
+      <a class="active">智能搜索</a>
+      <a>产业链招商</a>
+      <a>供应链招商</a>
+      <a>资本招商</a>
+      <a>单链招商</a>
+      <a>区域招商</a>
+      <a>招商清单</a>
+      <a>企业评估</a>
+      <a>招商项目管理</a>
+      <a>招商触达</a>
+      <a>招商项目库</a>
+    </nav>
+    <div class="m-right">
+      <svg class="m-task" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.2"/><path d="M9 4V3h6v1"/><path d="M8.6 11.2l2.1 2.1 4.1-4.2"/><path d="M8.8 17.2h6.4"/></svg>
+      <div class="m-user"><span class="m-avatar">李</span><span>李家辉</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== Banner ===== -->
+<section class="banner">
+  <svg class="banner-deco" viewBox="0 0 520 300" fill="none" aria-hidden="true">
+    <g opacity=".55">
+      <path d="M40 250l110-64 110 64-110 64z" fill="#dbe7ff"/>
+      <path d="M150 186l110-64 110 64-110 64z" fill="#eaf1ff"/>
+      <path d="M260 250l110-64 110 64-110 64z" fill="#dbe7ff"/>
+      <path d="M150 186v128M260 122v128M370 186v64" stroke="#c5d8ff" stroke-width="2"/>
+    </g>
+    <g opacity=".9">
+      <path d="M300 96l-46 52" stroke="#9db9f5" stroke-width="14" stroke-linecap="round"/>
+      <circle cx="300" cy="96" r="13" fill="#dbe8ff" stroke="#7ea4f0" stroke-width="6"/>
+      <path d="M254 148l44 46" stroke="#5b8def" stroke-width="18" stroke-linecap="round"/>
+      <circle cx="254" cy="148" r="11" fill="#5b8def"/>
+      <path d="M298 194h54" stroke="#7ea4f0" stroke-width="18" stroke-linecap="round"/>
+      <path d="M352 194l18-16" stroke="#2563eb" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <path d="M372 66c0-19 14-34 32-34s32 15 32 34c0 25-32 60-32 60s-32-35-32-60z" fill="#2563eb"/>
+    <circle cx="404" cy="64" r="11" fill="#fff"/>
+    <ellipse cx="404" cy="252" rx="72" ry="13" fill="#2563eb" opacity=".12"/>
+  </svg>
+  <div class="banner-in">
+    <h1>招商智能搜索引擎</h1>
+    <div class="banner-sub"><a class="search-tab" href="高级筛选.html">高级搜索</a><i></i><a class="search-tab" href="研究员版搜索.html">研究员版搜索</a></div>
+    <form class="search-box" onsubmit="return false;">
+      <input type="text" placeholder="请输入企业或产业链名称">
+      <button type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>搜索</button>
+    </form>
+  </div>
+  <div class="setting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 00.32 1.77l.06.06-2.12 2.12-.06-.06a1.6 1.6 0 00-1.77-.32 1.6 1.6 0 00-.97 1.47V21h-3v-.1a1.6 1.6 0 00-1.05-1.46 1.6 1.6 0 00-1.77.32l-.06.06-2.12-2.12.06-.06A1.6 1.6 0 007 15a1.6 1.6 0 00-1.47-.97H5v-3h.1A1.6 1.6 0 006.56 10a1.6 1.6 0 00-.32-1.77l-.06-.06 2.12-2.12.06.06A1.6 1.6 0 0010.13 6.2 1.6 1.6 0 0011.1 4.73V4h3v.1a1.6 1.6 0 00.97 1.47 1.6 1.6 0 001.77-.32l.06-.06 2.12 2.12-.06.06A1.6 1.6 0 0018.6 10a1.6 1.6 0 001.47.97H21v3h-.1a1.6 1.6 0 00-1.5 1.03z"/></svg>设置</div>
+</section>
+
+<!-- ===== 主体内容 ===== -->
+<main class="wrap">
+  <div class="grid">
+    <section class="panel">
+      <div class="ph"><h2>企业榜单</h2><a class="more">查看更多 »</a></div>
+      <div class="list4">
+        <div class="rank-card"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.7 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.8 6.1 20l1.5-6.7-5.1-4.5 6.8-.6z"/></svg>专精特新</div>
+        <div class="rank-card"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.7 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.8 6.1 20l1.5-6.7-5.1-4.5 6.8-.6z"/></svg>专精特新小巨人</div>
+        <div class="rank-card"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.7 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.8 6.1 20l1.5-6.7-5.1-4.5 6.8-.6z"/></svg>科技小巨人</div>
+        <div class="rank-card"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.7 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.8 6.1 20l1.5-6.7-5.1-4.5 6.8-.6z"/></svg>科技中小企业</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="ph"><h2>产业招商</h2><a class="more">查看更多 »</a></div>
+      <div class="tags">
+        <div class="tag">半导体与集成电路</div><div class="tag">人工智能</div><div class="tag">智能网联汽车</div><div class="tag">低空经济与空天</div>
+        <div class="tag">生物医药</div><div class="tag">高端医疗器械</div><div class="tag">大健康</div><div class="tag">新能源</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="ph"><h2>供应商</h2><a class="more">查看更多 »</a></div>
+      <div class="suppliers">
+        <div class="sup-card"><span class="sup-logo logo-mi">mi</span><div class="sup-info"><div class="sup-name">小米科技有限责任...</div><div class="sup-num"><span>上游<b>19</b></span><span>下游<b>12</b></span></div></div></div>
+        <div class="sup-card"><span class="sup-logo logo-intsig">INTSIG</span><div class="sup-info"><div class="sup-name">上海合合信息科技...</div><div class="sup-num"><span>上游<b>14</b></span><span>下游<b>203</b></span></div></div></div>
+        <div class="sup-card"><span class="sup-logo logo-dc">神州数码</span><div class="sup-info"><div class="sup-name">神州数码（中国）...</div><div class="sup-num"><span>上游<b>66</b></span><span>下游<b>1116</b></span></div></div></div>
+        <div class="sup-card"><span class="sup-logo logo-uc">UCLOUD</span><div class="sup-info"><div class="sup-name">优刻得科技股份有...</div><div class="sup-num"><span>上游<b>30</b></span><span>下游<b>102</b></span></div></div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="ph"><h2>投资机构</h2><a class="more">查看更多 »</a></div>
+      <div class="invest-card"><span class="sup-logo logo-gz">广州产投</span><div class="sup-info"><div class="sup-name">广州产投集团</div><div class="sup-num"><span>投资事件<b>94</b></span></div></div></div>
+    </section>
+  </div>
+
+  <div class="ph" style="margin-bottom:14px;"><h2>资讯速览</h2><a class="more">查看更多 »</a></div>
+  <div class="news-grid">
+    <section class="news-box">
+      <div class="news-title"><span>招商清单企业资讯</span><a class="more">查看更多 »</a></div>
+      <ol class="news-list">
+        <li><span class="rk g">1</span><span class="news-txt">多家龙头企业密集落子 审批服务刷新纪录 先进制造业版图加速重构 深圳产业供地跑出“链式反应”</span><span class="news-date">2026-07-18</span></li>
+        <li><span class="rk s">2</span><span class="news-txt">面壁智能完成新一轮融资，估值超200亿</span><span class="news-date">2026-07-15</span></li>
+        <li><span class="rk b">3</span><span class="news-txt">2026（第二十五届）中国互联网大会在京开幕</span><span class="news-date">2026-07-09</span></li>
+        <li><span class="rk">4</span><span class="news-txt">潮涌AI 智联东盟——广西“A超”链出协同硕果</span><span class="news-date">2025-11-10</span></li>
+        <li><span class="rk">5</span><span class="news-txt">市科委、中关村管委会召开北京市人工智能企业上市服务交流会</span><span class="news-date">2025-07-23</span></li>
+        <li><span class="rk">6</span><span class="news-txt">国产“十万卡”集群开始落地</span><span class="news-date">2025-06-28</span></li>
+        <li><span class="rk">7</span><span class="news-txt">陈刚蓝天会见人工智能领域企业负责人</span><span class="news-date">2025-05-08</span></li>
+        <li><span class="rk">8</span><span class="news-txt">格瑞普推出革命性半固态电池，为行业无人机续航注入未来动力</span><span class="news-date">2025-02-18</span></li>
+        <li><span class="rk">9</span><span class="news-txt">华为哈勃首投国内AI大模型企业：面壁智能获数亿元融资，知乎CTO李大海掌舵</span><span class="news-date">2024-04-12</span></li>
+        <li><span class="rk">10</span><span class="news-txt">知乎持股大模型公司成立新公司</span><span class="news-date">2023-06-27</span></li>
+      </ol>
+    </section>
+
+    <section class="news-box">
+      <div class="news-title"><span>订阅资讯</span><a class="more">查看更多 »</a></div>
+      <ol class="news-list">
+        <li><span class="rk g">1</span><span class="news-txt">中国汽车智驾云国产算力市场规模：华为云领先</span><span class="news-date">2026-12-15</span></li>
+        <li><span class="rk s">2</span><span class="news-txt">黄阁镇总工会开展“麒麟跃动·活力黄阁”职工趣味运动会</span><span class="news-date">2026-12-15</span></li>
+        <li><span class="rk b">3</span><span class="news-txt">生产安全事故隐患排查治理条例</span><span class="news-date">2026-12-15</span></li>
+        <li><span class="rk">4</span><span class="news-txt">3499 元：小米推出米家冰箱巨能装 Pro 513L 法式，双系统设计</span><span class="news-date">2026-12-15</span></li>
+        <li><span class="rk">5</span><span class="news-txt">朝阳区委常委会召开会议 传达学习中央经济工作会议、北京市委相关会议精神</span><span class="news-date">2026-12-15</span></li>
+        <li><span class="rk">6</span><span class="news-txt">石景山区：中东欧政党联合考察团参访首钢园</span><span class="news-date">2026-12-15</span></li>
+        <li><span class="rk">7</span><span class="news-txt">热烈祝贺西城区十八届人大一次会议隆重召开</span><span class="news-date">2026-12-15</span></li>
+        <li><span class="rk">8</span><span class="news-txt">腾讯混元 Hy3D 3.6 flash 模型上线：20 秒即可生成几何模型</span><span class="news-date">2026-12-15</span></li>
+        <li><span class="rk">9</span><span class="news-txt">京津冀协同创新科技成果转化与场景对接活动在河北省三河市举办</span><span class="news-date">2026-12-15</span></li>
+        <li><span class="rk">10</span><span class="news-txt">北京市科学技术委员会、中关村科技园区管理委员会关于转发推荐国家重点研发计划“光伏关键新材料和设备的技术研...</span><span class="news-date">2026-12-15</span></li>
+      </ol>
+    </section>
+  </div>
+</main>
+
+</body>
+</html>

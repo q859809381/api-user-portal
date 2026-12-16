@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>研究员版搜索 - 数智招商平台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fff;--bg:#f4f6fb;--bg3:#eff4ff;--ink:#0f1b2d;--ink2:#3a4a63;--muted:#64748b;--faint:#94a3b8;--line:#e6eaf3;--brand:#2563eb;--brand-grad:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);--glow:rgba(37,99,235,.14);--shadow-sm:0 1px 2px rgba(15,27,45,.04),0 6px 16px rgba(15,27,45,.05);--fd:'Sora','Noto Sans SC',sans-serif;--fb:'IBM Plex Sans','Noto Sans SC',sans-serif;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:var(--fb);color:var(--ink);min-width:1180px;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+.topbar{position:sticky;top:0;z-index:200;height:66px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+.topbar-in{max-width:1760px;height:100%;margin:0 auto;padding:0 32px;display:flex;align-items:center;}
+.m-log{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.m-log svg{width:26px;height:26px;}
+.m-log span{font-family:var(--fd);font-size:17px;font-weight:800;white-space:nowrap;}
+.m-nav{display:flex;align-items:center;gap:20px;margin-left:34px;height:100%;overflow:hidden;}
+.m-nav a{position:relative;height:100%;display:flex;align-items:center;font-size:13px;font-weight:500;color:var(--ink2);white-space:nowrap;}
+.m-nav a.active{color:var(--brand);}
+.m-right{margin-left:auto;display:flex;align-items:center;gap:14px;flex-shrink:0;}
+.m-right .m-task{width:22px;height:22px;color:var(--muted);}
+.m-user{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);}
+.m-avatar{width:30px;height:30px;border-radius:50%;background:var(--brand-grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;box-shadow:0 4px 12px var(--glow);}
+.wrap{max-width:1760px;margin:0 auto;padding:34px 32px;}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:48px;text-align:center;box-shadow:var(--shadow-sm);}
+.card h1{font-family:var(--fd);font-size:26px;font-weight:800;color:var(--ink);}
+.card p{margin-top:12px;font-size:14px;color:var(--muted);}
+.card a{display:inline-block;margin-top:24px;padding:10px 26px;border-radius:8px;background:var(--brand-grad);color:#fff;font-size:13px;font-weight:600;box-shadow:0 8px 20px var(--glow);}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="m-log">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M16 2l12 7v14l-12 7L4 23V9z" fill="url(#lg)"/><path d="M10 15.5l4.5-4.5 3.5 3.5L24 8.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="15.5" r="2" fill="#fff"/><circle cx="18" cy="14.5" r="2" fill="#fff"/><defs><linearGradient id="lg" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs></svg>
+      <span>数智招商平台</span>
+    </div>
+    <nav class="m-nav">
+      <a class="active" href="数智招商.html">智能搜索</a>
+      <a>产业链招商</a><a>供应链招商</a><a>资本招商</a><a>单链招商</a><a>区域招商</a><a>招商清单</a><a>企业评估</a><a>招商项目管理</a><a>招商触达</a><a>招商项目库</a>
+    </nav>
+    <div class="m-right">
+      <svg class="m-task" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.2"/><path d="M9 4V3h6v1"/><path d="M8.6 11.2l2.1 2.1 4.1-4.2"/><path d="M8.8 17.2h6.4"/></svg>
+      <div class="m-user"><span class="m-avatar">李</span><span>李家辉</span></div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="card">
+    <h1>研究员版搜索</h1>
+    <p>该功能页面待设计，当前可先使用高级搜索进行条件筛选。</p>
+    <a href="高级筛选.html">前往高级搜索</a>
+  </div>
+</main>
+</body>
+</html>

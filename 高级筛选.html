@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高级搜索 - 数智招商平台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fff; --bg:#f4f6fb; --bg2:#f7f9fc; --bg3:#eff4ff;
+  --ink:#0f1b2d; --ink2:#3a4a63; --muted:#64748b; --faint:#94a3b8;
+  --line:#e6eaf3; --line2:#eef1f8;
+  --brand:#2563eb; --brand-d:#1e40af;
+  --brand-grad:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);
+  --glow:rgba(37,99,235,.14);
+  --shadow-sm:0 1px 2px rgba(15,27,45,.04),0 6px 16px rgba(15,27,45,.05);
+  --fd:'Sora','Noto Sans SC',sans-serif;
+  --fb:'IBM Plex Sans','Noto Sans SC',sans-serif;
+  --fm:'JetBrains Mono','IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:var(--fb);color:var(--ink);min-width:1180px;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+button,input,select{font-family:inherit;border:none;background:none;color:inherit;outline:none;}
+button{cursor:pointer;}
+
+/* 顶部模块导航 */
+.topbar{position:sticky;top:0;z-index:200;height:66px;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);}
+.topbar-in{height:100%;padding:0 32px;display:flex;align-items:center;}
+.m-log{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.m-log svg{width:26px;height:26px;}
+.m-log span{font-family:var(--fd);font-size:17px;font-weight:800;white-space:nowrap;}
+.m-nav{display:flex;align-items:center;gap:20px;margin-left:34px;height:100%;overflow:hidden;}
+.m-nav a{position:relative;height:100%;display:flex;align-items:center;font-size:13px;font-weight:500;color:var(--ink2);white-space:nowrap;transition:color .2s;}
+.m-nav a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--brand);transform:scaleX(0);transition:transform .22s;}
+.m-nav a:hover,.m-nav a.active{color:var(--brand);}
+.m-nav a:hover::after,.m-nav a.active::after{transform:scaleX(1);}
+.m-right{margin-left:auto;display:flex;align-items:center;gap:14px;flex-shrink:0;}
+.m-right .m-task{width:22px;height:22px;color:var(--muted);}
+.m-user{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink2);}
+.m-avatar{width:30px;height:30px;border-radius:50%;background:var(--brand-grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;box-shadow:0 4px 12px var(--glow);}
+
+/* 页面结构 */
+.adv-layout{display:flex;min-height:calc(100vh - 66px);}
+.adv-side{width:212px;flex-shrink:0;background:#fff;border-right:1px solid var(--line);padding:28px 20px;position:sticky;top:66px;height:calc(100vh - 66px);}
+.adv-side h3{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:12px;}
+.adv-side p{font-size:12px;line-height:1.8;color:var(--muted);}
+.adv-side p b{color:var(--brand);font-weight:600;}
+.adv-main{flex:1;min-width:0;padding:22px 32px 30px 24px;}
+.adv-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.adv-head-left{position:relative;display:flex;align-items:center;gap:10px;}
+.menu-toggle{width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--ink2);cursor:pointer;transition:.2s;}
+.menu-toggle:hover{border-color:var(--brand);color:var(--brand);background:#f8faff;}
+.menu-toggle svg{width:16px;height:16px;}
+.menu-panel{position:absolute;top:calc(100% + 8px);left:0;width:186px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 48px rgba(15,27,45,.16);z-index:220;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s;}
+.menu-panel.open{opacity:1;visibility:visible;transform:none;}
+.menu-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:7px;font-size:13px;color:var(--ink2);cursor:pointer;transition:.15s;}
+.menu-item:hover{background:var(--bg3);color:var(--brand);}
+.menu-item.active{background:#f2f7ff;color:var(--brand);font-weight:600;}
+.menu-item svg{width:16px;height:16px;flex-shrink:0;}
+.adv-head h2{font-size:18px;font-weight:700;color:var(--ink);line-height:1.2;}
+.filter-card{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);overflow:hidden;}
+.frow{display:flex;gap:18px;padding:13px 20px;}
+.flabel{width:86px;flex-shrink:0;text-align:left;display:flex;align-items:center;justify-content:flex-start;min-height:32px;font-size:12px;font-weight:500;color:var(--muted);}
+.fcontent{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;}
+.frow.split .funit{flex:1;min-width:0;display:flex;gap:18px;}
+.frow.split .funit .flabel{width:86px;}
+.sel{height:32px;min-width:140px;padding:0 12px;display:inline-flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:12px;color:var(--muted);cursor:pointer;transition:.18s;}
+.sel:hover{border-color:#bfd3ff;}
+.sel::after{content:'▾';font-size:9px;color:var(--faint);}
+.sel.sm{min-width:92px;}
+/* 资质多选下拉 */
+.msel{position:relative;display:inline-flex;}
+.msel-trigger{height:32px;display:inline-flex;align-items:center;gap:7px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:12px;color:var(--ink2);cursor:pointer;transition:.18s;user-select:none;white-space:nowrap;}
+.msel-trigger:hover{border-color:#bfd3ff;}
+.msel.open .msel-trigger{border-color:var(--brand);}
+.msel-trigger input[type=checkbox]{width:13px;height:13px;margin:0;flex-shrink:0;}
+.msel-caret{font-size:9px;color:var(--faint);margin-left:2px;transition:transform .18s;}
+.msel.open .msel-caret{transform:rotate(180deg);}
+.msel-panel{position:absolute;top:calc(100% + 5px);left:0;min-width:168px;padding:7px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 14px 34px rgba(15,27,45,.14);z-index:80;display:none;flex-direction:column;gap:1px;}
+.msel.open .msel-panel{display:flex;}
+.msel-panel .chk{padding:5px 6px;border-radius:5px;}
+.msel-panel .chk:hover{background:var(--bg3);}
+.inp{height:32px;width:210px;padding:0 12px;border:1px solid var(--line);border-radius:6px;font-size:12px;color:var(--ink);transition:.18s;}
+.inp:hover{border-color:#bfd3ff;}
+.inp::placeholder{color:var(--faint);}
+.inp.sm{width:150px;}
+.date-field{position:relative;display:inline-flex;align-items:center;}
+.date-field .inp.date{width:132px;padding-right:32px;text-align:left;}
+.date-field svg{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--brand);pointer-events:none;}
+.btn-search{height:32px;padding:0 20px;border-radius:6px;background:var(--brand-grad);color:#fff;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;line-height:1;box-shadow:0 4px 12px var(--glow);}
+.sel,.inp{min-height:32px;line-height:1;}
+input[type=checkbox],input[type=radio]{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;flex-shrink:0;transition:.15s;}
+input[type=checkbox]{border-radius:3px;}
+input[type=checkbox]:checked{background:var(--brand);border-color:var(--brand);}
+input[type=checkbox]:checked::after{content:'';width:7px;height:4px;border-left:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:rotate(-45deg) translateY(-1px);}
+input[type=radio]{border-radius:50%;}
+input[type=radio]:checked{border-color:var(--brand);}
+input[type=radio]:checked::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--brand);}
+.radio,.chk{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);cursor:pointer;white-space:nowrap;line-height:20px;}
+.collapse{margin-left:auto;font-size:12px;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:4px;}
+.collapse:hover{color:var(--brand);}
+.group-title{padding:9px 20px 1px;font-size:11px;font-weight:400;color:var(--faint);background:#fff;border-top:1px dashed var(--line2);}
+.group-title span{display:inline-block;width:86px;text-align:left;}
+.unit{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);}
+
+/* 底部固定已选条件与操作按钮 */
+.fixed-bar{position:fixed;left:0;right:0;bottom:0;z-index:210;min-height:74px;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 32px;box-shadow:0 -8px 30px rgba(15,27,45,.06);}
+.bar-title{font-size:13px;font-weight:700;color:var(--ink);flex-shrink:0;align-self:center;}
+.selected-area{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:8px;padding:3px 0;}
+.selected-area .empty{font-size:12px;color:var(--faint);white-space:nowrap;}
+.sel-chip{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border-radius:6px;background:#eef4ff;border:1px solid #dbe7ff;color:#3566c9;font-size:12px;font-weight:500;white-space:nowrap;}
+.sel-chip .x{cursor:pointer;font-size:13px;color:#7fa1e8;}
+.sel-chip .x:hover{color:var(--brand);}
+.save-btn,.clear-btn{height:38px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink2);font-size:13px;font-weight:600;white-space:nowrap;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px;}
+.save-btn{border-color:#d6e2ff;background:#f5f9ff;color:var(--brand);}
+.save-btn:hover{border-color:var(--brand);background:#eaf1ff;}
+.save-btn svg,.clear-btn svg{width:14px;height:14px;}
+.clear-btn:hover{border-color:#f3b6b6;color:#dc2626;background:#fff7f7;}
+.submit-search{height:40px;min-width:132px;padding:0 28px;border-radius:9px;background:var(--brand-grad);color:#fff;font-size:14px;font-weight:700;box-shadow:0 8px 22px var(--glow);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;text-align:center;transition:transform .2s,filter .2s;}
+.submit-search:hover{transform:translateY(-1px);filter:brightness(1.05);}
+</style>
+</head>
+<body>
+
+<!-- 顶部模块导航 -->
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="m-log">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M16 2l12 7v14l-12 7L4 23V9z" fill="url(#lg)"/><path d="M10 15.5l4.5-4.5 3.5 3.5L24 8.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="15.5" r="2" fill="#fff"/><circle cx="18" cy="14.5" r="2" fill="#fff"/><defs><linearGradient id="lg" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs></svg>
+      <span>数智招商平台</span>
+    </div>
+    <nav class="m-nav">
+      <a class="active" href="数智招商.html">智能搜索</a>
+      <a>产业链招商</a><a>供应链招商</a><a>资本招商</a><a>单链招商</a><a>区域招商</a><a>招商清单</a><a>企业评估</a><a>招商项目管理</a><a>招商触达</a><a>招商项目库</a>
+    </nav>
+    <div class="m-right">
+      <svg class="m-task" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.2"/><path d="M9 4V3h6v1"/><path d="M8.6 11.2l2.1 2.1 4.1-4.2"/><path d="M8.8 17.2h6.4"/></svg>
+      <div class="m-user"><span class="m-avatar">李</span><span>李家辉</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="adv-layout">
+  <aside class="adv-side">
+    <h3>高级策略</h3>
+    <p>选择您需要的筛选条件，点击右下角 <b>[保存策略]</b> 即可保存为常用筛选条件</p>
+  </aside>
+
+  <main class="adv-main">
+    <div class="adv-head">
+      <div class="adv-head-left">
+        <button class="menu-toggle" id="menuToggle" title="切换搜索模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div class="menu-panel" id="menuPanel">
+          <a class="menu-item active" href="高级筛选.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>高级搜索</a>
+          <a class="menu-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h11l-1 3 4 1v5H5"/><path d="M9 8h5"/></svg>招商策略</a>
+          <a class="menu-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h6"/></svg>招商清单</a>
+          <a class="menu-item" href="研究员版搜索.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="8" r="3.2"/><path d="M4 20c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="18" cy="17" r="3.4"/><path d="M20.6 19.6L22 21"/></svg>研究员版搜索</a>
+        </div>
+        <h2>高级筛选</h2>
+      </div>
+    </div>
+
+    <div class="filter-card">
+      <div class="frow">
+        <div class="flabel">快捷搜索</div>
+        <div class="fcontent">
+          <span class="sel sm">企业名称</span>
+          <input class="inp" placeholder="请输入企业名称">
+          <button class="btn-search">搜索</button>
+          <label class="radio"><input type="radio" name="match" checked>模糊</label>
+          <label class="radio"><input type="radio" name="match">精准</label>
+        </div>
+      </div>
+
+      <div class="group-title"><span>常用筛选</span></div>
+
+      <div class="frow split">
+        <div class="funit">
+          <div class="flabel">产业选择</div>
+          <div class="fcontent"><span class="sel">请选择产业链</span></div>
+        </div>
+        <div class="funit">
+          <div class="flabel">地区选择</div>
+          <div class="fcontent"><span class="sel">请选择地区</span></div>
+        </div>
+      </div>
+      <div class="group-title"><span>荣誉资质</span></div>
+      <div class="frow">
+        <div class="flabel">资质认定</div>
+        <div class="fcontent">
+          <div class="msel">
+            <div class="msel-trigger"><input type="checkbox"><span>国家级</span><span class="msel-caret">▾</span></div>
+            <div class="msel-panel">
+              <label class="chk"><input type="checkbox">高新技术企业</label>
+              <label class="chk"><input type="checkbox">专精特新"小巨人"</label>
+              <label class="chk"><input type="checkbox">制造业单项冠军</label>
+              <label class="chk"><input type="checkbox">国家企业技术中心</label>
+            </div>
+          </div>
+          <div class="msel">
+            <div class="msel-trigger"><input type="checkbox"><span>省级</span><span class="msel-caret">▾</span></div>
+            <div class="msel-panel">
+              <label class="chk"><input type="checkbox">省级专精特新企业</label>
+              <label class="chk"><input type="checkbox">省级高新技术企业</label>
+              <label class="chk"><input type="checkbox">省级企业技术中心</label>
+              <label class="chk"><input type="checkbox">省级瞪羚企业</label>
+            </div>
+          </div>
+          <div class="msel">
+            <div class="msel-trigger"><input type="checkbox"><span>市级</span><span class="msel-caret">▾</span></div>
+            <div class="msel-panel">
+              <label class="chk"><input type="checkbox">市级高新技术企业</label>
+              <label class="chk"><input type="checkbox">市级专精特新企业</label>
+              <label class="chk"><input type="checkbox">市级企业技术中心</label>
+            </div>
+          </div>
+          <div class="msel">
+            <div class="msel-trigger"><input type="checkbox"><span>其他</span><span class="msel-caret">▾</span></div>
+            <div class="msel-panel">
+              <label class="chk"><input type="checkbox">创新型中小企业</label>
+              <label class="chk"><input type="checkbox">科技型中小企业</label>
+              <label class="chk"><input type="checkbox">高新技术企业培育库</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="flabel">荣誉认定</div>
+        <div class="fcontent">
+          <label class="chk"><input type="checkbox">世界500强</label><label class="chk"><input type="checkbox">中国500强</label><label class="chk"><input type="checkbox">工商联民营企业500强</label><label class="chk"><input type="checkbox">中国服务业500强</label><label class="chk"><input type="checkbox">世界500强子公司</label><label class="chk"><input type="checkbox">中国500强子公司</label>
+        </div>
+      </div>
+      <div class="group-title"><span>经营扩张</span></div>
+      <div class="frow">
+        <div class="flabel">资本运作</div>
+        <div class="fcontent">
+          <label class="chk"><input type="checkbox">近期内有融资</label><label class="chk"><input type="checkbox">近1年融资超过1亿人民币</label><label class="chk"><input type="checkbox">近期知名PE投资</label><label class="chk"><input type="checkbox">近期融资2次以上</label><span class="collapse">收起 ⌃</span>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="flabel">对外投资</div>
+        <div class="fcontent"><label class="chk"><input type="checkbox">近期新增对外投资</label><label class="chk"><input type="checkbox">近期新增投资</label></div>
+      </div>
+      <div class="frow">
+        <div class="flabel">人员扩张</div>
+        <div class="fcontent">
+          <label class="chk"><input type="checkbox">近1年招聘人数增长50%</label><label class="chk"><input type="checkbox">参保人数超过200人</label><label class="chk"><input type="checkbox">近3个月岗位总数增长100%</label><label class="chk"><input type="checkbox">近3个月有新增招聘岗位数</label><label class="chk"><input type="checkbox">近3个月招聘核心岗位数量大于1</label><label class="chk"><input type="checkbox">在招岗位占比20%以上</label><label class="chk"><input type="checkbox">有博士以上的在招岗位</label>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="flabel">创新产出</div>
+        <div class="fcontent">
+          <label class="chk"><input type="checkbox">近1个月有新增专利</label><label class="chk"><input type="checkbox">新增发明专利数量连续2年正增长</label><label class="chk"><input type="checkbox">近3年平均每年新增专利数不少于10</label><label class="chk"><input type="checkbox">近1个月有新增软件著作权</label>
+        </div>
+      </div>
+
+      <div class="group-title"><span>更多筛选</span></div>
+      <div class="frow">
+        <div class="flabel">头部客户</div>
+        <div class="fcontent"><label class="chk"><input type="checkbox">客户是头部企业</label><label class="chk"><input type="checkbox">供应链头部企业</label><span class="collapse">收起 ⌃</span></div>
+      </div>
+      <div class="frow">
+        <div class="flabel">企业评分</div>
+        <div class="fcontent"><label class="chk"><input type="checkbox">高分</label><label class="chk"><input type="checkbox">中评分</label><label class="chk"><input type="checkbox">低评分</label></div>
+      </div>
+      <div class="frow">
+        <div class="flabel">产业相似度</div>
+        <div class="fcontent"><label class="chk"><input type="checkbox">高相似度</label><label class="chk"><input type="checkbox">低相似度</label></div>
+      </div>
+      <div class="group-title"><span>基本信息</span></div>
+      <div class="frow">
+        <div class="flabel">成立时间</div>
+        <div class="fcontent">
+          <label class="chk"><input type="checkbox">成立一年内</label><label class="chk"><input type="checkbox">成立1-3年</label><label class="chk"><input type="checkbox">成立3-5年</label><label class="chk"><input type="checkbox">成立5-10年</label><label class="chk"><input type="checkbox">成立10-15年</label><label class="chk"><input type="checkbox">成立15年以上</label>
+          <span class="unit">开始时间 <span class="date-field"><input class="inp date" placeholder=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span></span>
+          <span class="unit">结束时间 <span class="date-field"><input class="inp date" placeholder=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span></span>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="flabel">注册资本</div>
+        <div class="fcontent">
+          <label class="chk"><input type="checkbox">100万以下</label><label class="chk"><input type="checkbox">100-200万</label><label class="chk"><input type="checkbox">200-500万</label><label class="chk"><input type="checkbox">500-1000万</label><label class="chk"><input type="checkbox">1000万以上</label>
+          <span class="unit">请输入 <input class="inp sm" placeholder="万元人民币"></span>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="flabel">经营状态</div>
+        <div class="fcontent">
+          <label class="chk"><input type="checkbox">存续</label><label class="chk"><input type="checkbox">注销</label><label class="chk"><input type="checkbox">吊销</label><label class="chk"><input type="checkbox">撤销</label><label class="chk"><input type="checkbox">迁出</label><label class="chk"><input type="checkbox">迁入</label><label class="chk"><input type="checkbox">清算中</label><label class="chk"><input type="checkbox">停业</label><label class="chk"><input type="checkbox">其他</label>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="flabel">企业性质</div>
+        <div class="fcontent"><label class="chk"><input type="checkbox">国有企业</label><label class="chk"><input type="checkbox">中央企业</label><label class="chk"><input type="checkbox">民营</label><label class="chk"><input type="checkbox">外资投资企业</label></div>
+      </div>
+      <div class="frow">
+        <div class="flabel">最新融资</div>
+        <div class="fcontent">
+          <label class="chk"><input type="checkbox">未融资</label><label class="chk"><input type="checkbox">天使轮/种子轮</label><label class="chk"><input type="checkbox">A轮</label><label class="chk"><input type="checkbox">B轮</label><label class="chk"><input type="checkbox">C轮</label><label class="chk"><input type="checkbox">D轮</label><label class="chk"><input type="checkbox">E轮</label><label class="chk"><input type="checkbox">Pre-IPO</label><label class="chk"><input type="checkbox">IPO(上市公司)</label><label class="chk"><input type="checkbox">股权融资</label><label class="chk"><input type="checkbox">战略融资</label><label class="chk"><input type="checkbox">定向增发</label><label class="chk"><input type="checkbox">股权转让</label><label class="chk"><input type="checkbox">其他</label>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="fixed-bar">
+  <span class="bar-title">已选条件</span>
+  <div class="selected-area" id="selectedChips"><span class="empty">暂未选择筛选条件</span></div>
+  <button class="clear-btn" id="clearFilters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>清空选项</button>
+  <button class="save-btn" id="saveStrategy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.7 6.3.9-4.5 4.4 1 6.2L12 17.2 6.5 20.2l1-6.2L3 9.6l6.3-.9z"/></svg>保存策略</button>
+  <a class="submit-search" href="检索结果.html">一键搜索</a>
+</div>
+
+<script>
+(function(){
+  var box = document.getElementById('selectedChips');
+  function addChip(text, onRemove){
+    var el = document.createElement('span');
+    el.className = 'sel-chip';
+    var t = document.createElement('span');
+    t.textContent = text;
+    var x = document.createElement('span');
+    x.className = 'x';
+    x.textContent = '×';
+    x.onclick = onRemove;
+    el.appendChild(t); el.appendChild(x);
+    box.appendChild(el);
+  }
+  function refresh(){
+    box.innerHTML = '';
+    var any = false;
+    document.querySelectorAll('.fcontent .chk input:checked').forEach(function(cb){
+      var row = cb.closest('.frow');
+      var group = row && row.querySelector('.flabel') ? row.querySelector('.flabel').textContent.trim() : '筛选条件';
+      var text = cb.parentElement.textContent.trim();
+      addChip(group + '：' + text, function(){ cb.checked = false; refresh(); });
+      any = true;
+    });
+    document.querySelectorAll('.inp').forEach(function(inp){
+      if(inp.value.trim()){
+        addChip('输入条件：' + inp.value.trim(), function(){ inp.value = ''; refresh(); });
+        any = true;
+      }
+    });
+    if(!any){
+      var e = document.createElement('span');
+      e.className = 'empty';
+      e.textContent = '暂未选择筛选条件';
+      box.appendChild(e);
+    }
+  }
+  // 资质多选下拉
+  var mselList = document.querySelectorAll('.msel');
+  mselList.forEach(function(m){
+    var trigger = m.querySelector('.msel-trigger');
+    var mainCb = trigger.querySelector('input[type=checkbox]');
+    var subs = m.querySelectorAll('.msel-panel input[type=checkbox]');
+    // 点击触发器展开/收起（排除复选框本身）
+    trigger.addEventListener('click', function(e){
+      if(e.target === mainCb) return;
+      var willOpen = !m.classList.contains('open');
+      mselList.forEach(function(x){ x.classList.remove('open'); });
+      if(willOpen) m.classList.add('open');
+      e.stopPropagation();
+    });
+    // 主复选框：全选/取消全部子项
+    mainCb.addEventListener('change', function(){
+      subs.forEach(function(s){ s.checked = mainCb.checked; });
+      refresh();
+    });
+    // 子项变化：同步主复选框状态
+    subs.forEach(function(s){
+      s.addEventListener('change', function(){
+        var any = false;
+        subs.forEach(function(x){ if(x.checked){ any = true; } });
+        mainCb.checked = any;
+        refresh();
+      });
+    });
+  });
+  document.addEventListener('click', function(e){
+    if(!e.target.closest('.msel')) mselList.forEach(function(x){ x.classList.remove('open'); });
+  });
+
+  var toggle = document.getElementById('menuToggle');
+  var panel = document.getElementById('menuPanel');
+  toggle.onclick = function(e){ e.stopPropagation(); panel.classList.toggle('open'); };
+  document.addEventListener('click', function(e){ if(!panel.contains(e.target) && e.target !== toggle) panel.classList.remove('open'); });
+  document.getElementById('saveStrategy').onclick = function(){
+    var btn = this;
+    btn.textContent = '已保存策略';
+    setTimeout(function(){ btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.7 6.3.9-4.5 4.4 1 6.2L12 17.2 6.5 20.2l1-6.2L3 9.6l6.3-.9z"/></svg>保存策略'; }, 1500);
+  };
+  document.querySelectorAll('.fcontent input').forEach(function(el){
+    el.addEventListener('change', refresh);
+    el.addEventListener('input', refresh);
+  });
+  document.getElementById('clearFilters').onclick = function(){
+    document.querySelectorAll('.fcontent input[type=checkbox]').forEach(function(cb){ cb.checked = false; });
+    document.querySelectorAll('.fcontent .inp').forEach(function(inp){ inp.value = ''; });
+    var firstRadio = document.querySelector('.fcontent input[type=radio]');
+    if(firstRadio) firstRadio.checked = true;
+    refresh();
+  };
+  refresh();
+})();
+</script>
+
+</body>
+</html>

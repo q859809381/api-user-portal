@@ -48,6 +48,26 @@ input,textarea{font-family:inherit;}
 .ax-hnav a{font-size:14px;font-weight:500;color:var(--ink2);cursor:pointer;transition:color .2s;}
 .ax-hnav a:hover{color:var(--brand);}
 .ax-caret{font-size:10px;color:var(--faint);margin-left:4px;}
+/* ===== 应用中心下拉 ===== */
+.ax-app-wrap{position:relative;display:inline-flex;padding-bottom:4px;}
+.ax-app-wrap>a .ax-caret{display:inline-block;transition:transform .18s;}
+.ax-app-wrap:hover>a .ax-caret{transform:rotate(180deg);}
+.ax-app-menu{position:absolute;top:calc(100% + 6px);left:50%;margin-left:-160px;width:320px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);z-index:300;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .18s ease,transform .18s ease,visibility .18s;}
+.ax-app-menu::before{content:'';position:absolute;top:-16px;left:0;right:0;height:16px;}
+.ax-app-wrap:hover .ax-app-menu{opacity:1;visibility:visible;transform:translateY(0);}
+.ax-app-menu-head{padding:12px 12px 10px;}
+.ax-app-menu-title{display:block;font-size:14px;font-weight:700;color:var(--ink);}
+.ax-app-menu-desc{display:block;font-size:12px;color:var(--faint);margin-top:3px;}
+.ax-app-list{display:flex;flex-direction:column;gap:2px;}
+.ax-app-menu a,.ax-hnav .ax-app-menu a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:transparent;color:var(--ink2);font-size:14px;font-weight:500;}
+.ax-hnav .ax-app-menu a::after{display:none!important;}
+.ax-app-menu a:hover{background:var(--bg2);color:var(--brand);}
+.ax-app-ico{width:38px;height:38px;border-radius:10px;background:#eef4ff;color:var(--brand);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ax-app-ico svg{width:20px;height:20px;}
+.ax-app-txt{flex:1;min-width:0;text-align:left;}
+.ax-app-name{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);line-height:1.2;}
+.ax-app-desc{display:block;font-size:12px;color:var(--faint);margin-top:4px;line-height:1.35;}
+.ax-app-arrow{color:var(--faint);font-size:18px;line-height:1;}
 .ax-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 15px;border:1px solid #d9e0ee;border-radius:20px;background:#fff;color:var(--ink2);font-size:13px;font-weight:500;cursor:pointer;transition:.2s;}
 .ax-pill::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--brand);}
 .ax-pill:hover{border-color:var(--brand);color:var(--brand);}
@@ -339,11 +359,29 @@ input,textarea{font-family:inherit;}
       <a onclick="location.href='home.html'">首页</a>
       <a onclick="location.href='home.html'">API市场<span class="ax-caret">▾</span></a>
       <a>AI报告<span class="ax-caret">▾</span></a>
-      <a>应用中心<span class="ax-caret">▾</span></a>
+      <span class="ax-app-wrap">
+        <a>应用中心<span class="ax-caret">▾</span></a>
+        <div class="ax-app-menu">
+          <div class="ax-app-menu-head">
+            <span class="ax-app-menu-title">应用中心</span>
+            <span class="ax-app-menu-desc">场景化数据应用</span>
+          </div>
+          <div class="ax-app-list">
+            <a class="ax-app-item" target="_blank" onclick="location.href='数智招商.html'">
+              <span class="ax-app-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
+              <span class="ax-app-txt">
+                <span class="ax-app-name">数智招商</span>
+                <span class="ax-app-desc">挖掘招商线索、匹配招商资源</span>
+              </span>
+              <span class="ax-app-arrow">›</span>
+            </a>
+          </div>
+        </div>
+      </span>
       <a>数据定制</a>
       <span class="ax-pill">充值中心</span>
       <span class="ax-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg><span class="dot">5</span></span>
-      <span class="ax-acct">177****5505<span class="ax-caret" style="color:#cdd8ea;">▾</span></span>
+      <span class="ax-acct">李家辉<span class="ax-caret" style="color:#cdd8ea;">▾</span></span>
     </nav>
   </div>
 </header>
@@ -353,7 +391,7 @@ input,textarea{font-family:inherit;}
   <aside class="pc-side">
     <div class="pc-user">
       <div class="pc-avatar"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg></div>
-      <div class="pc-user-name">177****5505</div>
+      <div class="pc-user-name">李家辉</div>
       <button class="pc-charge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>充值</button>
     </div>
     <div class="pc-menu">
