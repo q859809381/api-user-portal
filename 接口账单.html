@@ -38,6 +38,11 @@ input,select{font-family:inherit;outline:none;}
 .ax-bname small{display:block;font-family:var(--fm);font-size:8px;font-weight:500;color:var(--faint);letter-spacing:1.5px;margin-top:3px;}
 .ax-bdiv{width:1px;height:26px;background:var(--line);margin:0 14px;}
 .ax-bname2{font-size:15px;font-weight:600;color:var(--ink2);}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;background:#f1f5fb;border:1px solid var(--line);color:var(--brand);font-size:12px;line-height:1;}
+.ico::before{content:attr(data-glyph);}
+.ax-hsearch{margin-left:22px;width:260px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 16px;font-size:13px;color:var(--faint);transition:.2s;cursor:pointer;}
+.ax-hsearch:hover{border-color:#cdd6e8;background:#fff;}
+.ax-hsearch .ico{width:24px;height:24px;background:none;border:none;font-size:19px;}
 .ax-hnav{margin-left:auto;display:flex;align-items:center;gap:22px;}
 .ax-hnav a{font-size:14px;font-weight:500;color:var(--ink2);cursor:pointer;transition:color .2s;}
 .ax-hnav a:hover{color:var(--brand);}
@@ -218,6 +223,7 @@ tbody tr:last-child td{border-bottom:none;}
     </div>
     <span class="ax-bdiv"></span>
     <div class="ax-bname2">API开放平台</div>
+    <div class="ax-hsearch" onclick="toast('原型演示：搜索接口名称/接口ID')"><span>请输入接口名称/接口ID</span><span class="ico" data-glyph="⌕"></span></div>
     <nav class="ax-hnav">
       <a onclick="location.href='home.html'">首页</a>
       <a onclick="location.href='home.html'">API市场<span class="ax-caret">▾</span></a>
