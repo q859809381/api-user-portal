@@ -37,7 +37,7 @@ input,textarea{font-family:inherit;}
 
 /* ===== 顶部导航（复用首页） ===== */
 .ax-topbar{position:fixed;top:0;left:0;right:0;height:66px;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);}
-.ax-topbar-in{max-width:1440px;height:100%;margin:0 auto;padding:0 32px;display:flex;align-items:center;}
+.ax-topbar-in{height:100%;padding:0 16px;display:flex;align-items:center;}
 .ax-brand{display:flex;align-items:center;gap:11px;}
 .ax-logo{width:38px;height:38px;border-radius:11px;background:var(--brand-grad);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:800;font-size:15px;box-shadow:0 6px 16px var(--glow);}
 .ax-bname{font-family:var(--fd);font-size:19px;font-weight:800;letter-spacing:.2px;line-height:1;color:var(--ink);}
@@ -78,10 +78,10 @@ input,textarea{font-family:inherit;}
 .ax-acct:hover{filter:brightness(1.06);}
 
 /* ===== 页面主体布局 ===== */
-.pc-wrap{max-width:1440px;margin:0 auto;padding:66px 32px 60px;display:flex;gap:22px;align-items:flex-start;}
+.pc-wrap{padding:82px 16px 32px;display:flex;gap:22px;align-items:flex-start;}
 
 /* 左侧栏 */
-.pc-side{width:232px;flex-shrink:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);overflow:hidden;position:sticky;top:88px;}
+.pc-side{width:232px;flex-shrink:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);overflow:hidden;position:sticky;top:82px;}
 .pc-user{padding:22px 18px 18px;text-align:center;border-bottom:1px solid var(--line2);}
 .pc-avatar{width:56px;height:56px;border-radius:50%;background:#eef1f6;color:#9aa6be;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;}
 .pc-user-name{font-size:14px;font-weight:700;color:var(--ink);}
@@ -102,7 +102,7 @@ input,textarea{font-family:inherit;}
 .pc-si.active::before{content:'';position:absolute;left:32px;top:50%;transform:translateY(-50%);width:3px;height:15px;border-radius:2px;background:var(--brand);}
 
 /* 右侧内容 */
-.pc-main{flex:1;min-width:0;padding-top:22px;}
+.pc-main{flex:1;min-width:0;}
 .pc-panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);padding:26px 28px 40px;min-height:560px;}
 .pc-title{font-family:var(--fd);font-size:18px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:10px;padding-bottom:18px;border-bottom:1px solid var(--line2);margin-bottom:22px;}
 .pc-title::before{content:'';width:4px;height:18px;border-radius:3px;background:var(--brand);}
@@ -396,13 +396,17 @@ input,textarea{font-family:inherit;}
     </div>
     <div class="pc-menu">
       <div class="pc-mi"><svg class="mi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></svg>中心首页</div>
-      <div class="pc-mi"><svg class="mi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>数据中心<span class="mi-caret">⌄</span></div>
+      <div class="pc-mi open"><svg class="mi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>数据中心<span class="mi-caret">⌄</span></div>
+      <div class="pc-sub">
+        <div class="pc-si" id="siMyApi" onclick="demoAct('我的接口')">我的接口</div>
+        <div class="pc-si" id="siBill" onclick="location.href='接口账单.html'">接口账单</div>
+      </div>
       <div class="pc-mi"><svg class="mi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>个人中心<span class="mi-caret">⌄</span></div>
       <div class="pc-mi"><svg class="mi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>通知中心<span class="mi-caret">⌄</span></div>
       <div class="pc-mi open group-active"><svg class="mi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 9.4-8 10-4.6-.6-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>安全中心<span class="mi-caret">⌄</span></div>
       <div class="pc-sub">
-        <div class="pc-si active" onclick="showPanel('account')">账号设置</div>
-        <div class="pc-si" onclick="showPanel('cert')">企业认证</div>
+        <div class="pc-si active" id="siAccount" onclick="showPanel('account')">账号设置</div>
+        <div class="pc-si" id="siCert" onclick="showPanel('cert')">企业认证</div>
       </div>
     </div>
   </aside>
@@ -738,9 +742,8 @@ input,textarea{font-family:inherit;}
 function showPanel(which){
   document.getElementById('panel-account').style.display = which==='account'?'':'none';
   document.getElementById('panel-cert').style.display = which==='cert'?'':'none';
-  var si=document.querySelectorAll('.pc-si');
-  si[0].classList.toggle('active', which==='account');
-  si[1].classList.toggle('active', which==='cert');
+  document.getElementById('siAccount').classList.toggle('active', which==='account');
+  document.getElementById('siCert').classList.toggle('active', which==='cert');
   if(which==='cert') enterCertPanel();
 }
 /* 进入企业认证板块：未认证→上传页；已认证/审核中→对应结果页 */
